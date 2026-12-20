@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+/* Local Thmanyah Sans (خط ثمانية) — Loaded locally for instant zero-flicker Arabic typography */
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah/thmanyah-sans-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah/thmanyah-sans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah/thmanyah-sans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah/thmanyah-sans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Thmanyah Sans";
+  src: url("/fonts/thmanyah/thmanyah-sans-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root,
+[data-theme="dark"] {
+  --canvas: #050608;
+  --surface: #0c0d10;
+  --surface-elevated: #13151a;
+  --surface-hover: rgba(255, 255, 255, 0.035);
+  --fg: #ffffff;
+  --fg-muted: #9398a3;
+  --fg-subtle: rgba(255, 255, 255, 0.42);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --dot-color: rgba(255, 255, 255, 0.13);
+  --blue-deep: #02193b;
+  --blue-mid: #1d4ed8;
+  --blue-bright: #60a5fa;
+  --blue-soft-bg: rgba(37, 99, 235, 0.16);
+  --blue-soft-border: rgba(96, 165, 250, 0.3);
+  --nav-bg: rgba(11, 12, 15, 0.78);
+  --cta-bg: #f8fafc;
+  --cta-fg: #050608;
+  --wire-stroke: #46484e;
+  --wire-fill: #0a0b0e;
+  /* CAD Isometric Blueprint Tokens (Dark) */
+  --cad-wire: rgba(255, 255, 255, 0.22);
+  --cad-wire-soft: rgba(255, 255, 255, 0.13);
+  --cad-body-dark: #0a0c11;
+  --cad-body-mid: #10131b;
+  --cad-blue-deep: #0a2456;
+  --cad-blue-mid: #0d2e6b;
+  --cad-blue-stroke: #3b82f6;
+  --cad-blue-bright: #60a5fa;
+  --cad-label-bg: rgba(10, 12, 17, 0.92);
+  --cad-label-fg: rgba(226, 232, 240, 0.9);
+  --cad-glass: rgba(9, 34, 86, 0.78);
+  --cad-frame: rgba(14, 17, 24, 0.92);
+  /* Hardware & Bento Stage Tokens (Dark) */
+  --stage-bg: #07080b;
+  --stage-tile: #111319;
+  --stage-well: #06080d;
+  --stage-screen: #05060a;
+  --stage-port-bg: #0b0d13;
+  /* Theme-Adaptive Elevation & Core Chip Tokens (Dark) */
+  --shadow-elevated: 0 28px 80px -24px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-cta: 0 12px 30px -8px rgba(37, 99, 235, 0.5);
+  --shadow-form: 0 24px 80px -24px rgba(37, 99, 235, 0.45);
+  --core-housing: linear-gradient(180deg, #171c29 0%, #0e121b 55%, #080a10 100%);
+  --core-inner: linear-gradient(180deg, #11192d 0%, #0a0f1c 55%, #06080f 100%);
+  --core-hub-tile: linear-gradient(180deg, #1a2c54 0%, #0a1020 100%);
+  --core-hub-shadow: 0 0 45px -6px rgba(59, 130, 246, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+[data-theme="light"] {
+  --canvas: #f8f9fc;
+  --surface: #ffffff;
+  --surface-elevated: #f1f4f9;
+  --surface-hover: rgba(15, 23, 42, 0.03);
+  --fg: #090b10;
+  --fg-muted: #525c6b;
+  --fg-subtle: rgba(9, 11, 16, 0.44);
+  --hairline: rgba(15, 23, 42, 0.09);
+  --hairline-strong: rgba(15, 23, 42, 0.18);
+  --dot-color: rgba(15, 23, 42, 0.12);
+  --blue-deep: #dbeafe;
+  --blue-mid: #2563eb;
+  --blue-bright: #2563eb;
+  --blue-soft-bg: rgba(37, 99, 235, 0.08);
+  --blue-soft-border: rgba(37, 99, 235, 0.24);
+  --nav-bg: rgba(255, 255, 255, 0.84);
+  --cta-bg: #090b10;
+  --cta-fg: #ffffff;
+  --wire-stroke: #cbd5e1;
+  --wire-fill: #f8fafc;
+  /* CAD Isometric Blueprint Tokens (Light — Crisp Architectural Paper & Cobalt) */
+  --cad-wire: rgba(15, 23, 42, 0.24);
+  --cad-wire-soft: rgba(15, 23, 42, 0.12);
+  --cad-body-dark: #ffffff;
+  --cad-body-mid: #f1f5f9;
+  --cad-blue-deep: #dbeafe;
+  --cad-blue-mid: #bfdbfe;
+  --cad-blue-stroke: #2563eb;
+  --cad-blue-bright: #2563eb;
+  --cad-label-bg: rgba(255, 255, 255, 0.96);
+  --cad-label-fg: #0f172a;
+  --cad-glass: rgba(219, 234, 254, 0.85);
+  --cad-frame: rgba(255, 255, 255, 0.94);
+  /* Hardware & Bento Stage Tokens (Light — Crisp Silver & Ice-White) */
+  --stage-bg: #f3f6fb;
+  --stage-tile: #ffffff;
+  --stage-well: #e8eef7;
+  --stage-screen: #f8fafc;
+  --stage-port-bg: #ffffff;
+  /* Theme-Adaptive Elevation & Core Chip Tokens (Light — Crisp Neutral Apple/Linear Shadows) */
+  --shadow-elevated: 0 20px 50px -20px rgba(15, 23, 42, 0.14), 0 4px 14px -4px rgba(15, 23, 42, 0.06);
+  --shadow-cta: 0 8px 20px -6px rgba(15, 23, 42, 0.22);
+  --shadow-form: 0 20px 55px -24px rgba(15, 23, 42, 0.12), 0 4px 16px -6px rgba(15, 23, 42, 0.05);
+  --core-housing: linear-gradient(180deg, #ffffff 0%, #f1f5f9 60%, #e2e8f0 100%);
+  --core-inner: linear-gradient(180deg, #ffffff 0%, #f8fafc 60%, #eef2f8 100%);
+  --core-hub-tile: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  --core-hub-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(37, 99, 235, 0.18);
+}
+
+@theme inline {
+  --font-sans: "Thmanyah Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-mono-tech), ui-monospace, monospace;
+}
+
+body {
+  font-family: "Thmanyah Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* Raycast Dot Matrix Backdrop */
+.ray-dots {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Top-down subtle blue stage light for Raycast Store cards */
+.ray-stage-light {
+  background: radial-gradient(85% 55% at 50% 0%, var(--blue-soft-bg), transparent 72%);
+}
+
+/* Edge-lit announcement pill shimmer */
+@keyframes beamSlide {
+  0% {
+    transform: translateX(120%);
+  }
+  100% {
+    transform: translateX(-120%);
+  }
+}
+
+.edge-beam {
+  animation: beamSlide 4.2s ease-in-out infinite;
+}
+
+/* Subtle Marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Monochrome Unified Partner Logos (Matches Vision 2030 / Mutasil crisp bar) */
+[data-theme="dark"] .partner-logo-mono {
+  filter: brightness(0) invert(1);
+  opacity: 0.78;
+}
+
+[data-theme="dark"] .partner-logo-mono:hover {
+  opacity: 1;
+}
+
+[data-theme="light"] .partner-logo-mono {
+  filter: brightness(0);
+  opacity: 0.72;
+}
+
+[data-theme="light"] .partner-logo-mono:hover {
+  opacity: 1;
+}
+
+[data-theme="dark"] .partner-logo-whitebox-mono {
+  filter: grayscale(1) contrast(2.2) invert(1);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+[data-theme="dark"] .partner-logo-whitebox-mono:hover {
+  opacity: 1;
+}
+
+[data-theme="light"] .partner-logo-whitebox-mono {
+  filter: grayscale(1) contrast(2);
+  mix-blend-mode: multiply;
+  opacity: 0.78;
+}
+
+[data-theme="light"] .partner-logo-whitebox-mono:hover {
+  opacity: 1;
+}
+
+.marquee-fade-mask {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+[data-theme="dark"] .trust-svg-adaptive {
+  filter: brightness(0) invert(1);
+}
+
+[data-theme="light"] .trust-svg-adaptive {
+  filter: brightness(0);
+}
+
+/* Liniqo Hairline Isometric Illustration Tokens (Dark & Light Adaptive) */
+:root,
+[data-theme="dark"] {
+  --hl-ink: #aab0ba;
+  --hl-graphite: #7c8391;
+  --hl-mute: #4c525e;
+  --hl-grid: #2d323b;
+  --hl-surface-0: #0a0b0f;
+  --hl-accent: #60a5fa;
+}
+
+[data-theme="light"] {
+  --hl-ink: #1e293b;
+  --hl-graphite: #475569;
+  --hl-mute: #94a3b8;
+  --hl-grid: #cbd5e1;
+  --hl-surface-0: #ffffff;
+  --hl-accent: #2563eb;
+}
+
+.liniqo-svg .f-ink { fill: var(--hl-ink); }
+.liniqo-svg .s-ink { stroke: var(--hl-ink); }
+.liniqo-svg .f-graphite { fill: var(--hl-graphite); }
+.liniqo-svg .s-graphite { stroke: var(--hl-graphite); }
+.liniqo-svg .f-mute { fill: var(--hl-mute); }
+.liniqo-svg .s-mute { stroke: var(--hl-mute); }
+.liniqo-svg .f-grid { fill: var(--hl-grid); }
+.liniqo-svg .s-grid { stroke: var(--hl-grid); }
+.liniqo-svg .f-surface-0 { fill: var(--hl-surface-0); }
+.liniqo-svg .s-surface-0 { stroke: var(--hl-surface-0); }
+.liniqo-svg .f-accent { fill: var(--hl-accent); }
+.liniqo-svg .s-accent {
+  stroke: var(--hl-accent);
+  filter: drop-shadow(0 0 8px rgba(96, 165, 250, 0.45));
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hairline-strong);
+  border-radius: 999px;
+}

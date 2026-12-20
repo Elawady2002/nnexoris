@@ -1,0 +1,32 @@
+[
+  {
+    "name": "البحيرة العربية",
+    "file": "/partners/partner-1.png",
+    "url": "https://albuhairaalarabia.com/"
+  },
+  {
+    "name": "بيترو بي",
+    "file": "/partners/partner-2.png",
+    "url": "https://www.ppetrob.com/"
+  },
+  {
+    "name": "هتاف الشمال",
+    "file": "/partners/partner-3.png",
+    "url": "https://hitaf.nnexoris.com/"
+  },
+  {
+    "name": "تكنو ترايد",
+    "file": "/partners/partner-4.png",
+    "url": "https://www.technotrade.ua/"
+  },
+  {
+    "name": "MediaHouseEdge",
+    "file": "/partners/partner-5.jpeg",
+    "url": "https://mediahouseedge.com/"
+  },
+  {
+    "name": "waveshare",
+    "file": "/partners/partner-6.png",
+    "url": ""
+  }
+]
